@@ -1,0 +1,7 @@
+# Flash backups hold pairing data and vendor firmware: never commit them
+*.bin
+backups/
+# The flash helper is Bestechnic's and is not redistributed
+helpers/*
+!helpers/README.md
+__pycache__/

@@ -1,0 +1,16 @@
+{
+ "best2003": {
+  "chip": "Bestechnic BES2600WM family (CHIP=best2003)",
+  "usb_id": "be57:0101",
+  "flash_base": "0x2C000000",
+  "default_flash_size": "0x400000",
+  "helper": {
+   "file": "programmer2003.bin",
+   "sha256": "55f4a2d14a0afe30c9d368fc4fb8a19a4381acfa8c45911794424b5ec3b34b31",
+   "magic": "0xBE57EC1C",
+   "code_offset": "0x61C",
+   "source": "https://github.com/fantomgs/bestool-py/blob/master/payload/programmer2003.bin",
+   "version": "0x103"
+  }
+ }
+}

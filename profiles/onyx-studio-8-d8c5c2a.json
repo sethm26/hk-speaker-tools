@@ -1,0 +1,43 @@
+{
+ "id": "onyx-studio-8-d8c5c2a",
+ "model": "Harman Kardon Onyx Studio 8",
+ "chip": "best2003",
+ "flash_id": "856016",
+ "flash_size": "0x400000",
+ "build": {
+  "REV_INFO": "d8c5c2a:best2600w_mbox",
+  "BUILD_DATE": "Oct 11 2024 20:23:56",
+  "search": ["0x301000", "0x302000"]
+ },
+ "update_mode": "Connect wall power and turn the speaker on. Plug USB-C into the computer. Hold Volume +, Volume - and Play together for about 10 seconds until the light goes off. To leave update mode, unplug wall power and USB.",
+ "status": "One speaker: backup, check, practice and Night install worked with the first version of this writer. Night removal and this version are tested on the simulator only.",
+ "practice_area": ["0x3E0000", "0x3E3000"],
+ "restore_areas": {
+  "sound-settings": {
+   "range": ["0x3F2000", "0x3F7000"],
+   "note": "hm_dsp_param section: room-correction table and self-tuning data"
+  }
+ },
+ "patches": {
+  "night": {
+   "summary": "Adds a Night sound preset. Press Bluetooth + Volume + to switch between stock and Night.",
+   "details": "Night uses the speaker's unused second DSP EQ slot with bass and treble boosts cut back (cuts only, never boosts). The light shows the self-tuning pattern briefly on each switch. The speaker starts in stock after every power-on.",
+   "write_order": ["0x3E8000", "0x1C2000", "0x18C000", "0xC9000"],
+   "edits": [
+    {"addr": "0x1C2918", "old": "00003841", "new": "0000c040", "note": "Night EQ: main band 3 gain +11.5 -> +6.0 dB"},
+    {"addr": "0x1C2928", "old": "00008040", "new": "00000040", "note": "Night EQ: main band 4 gain +4.0 -> +2.0 dB"},
+    {"addr": "0x1C2938", "old": "00002040", "new": "0000803f", "note": "Night EQ: main band 5 gain +2.5 -> +1.0 dB"},
+    {"addr": "0x1C2978", "old": "00008040", "new": "00000040", "note": "Night EQ: main band 9 gain +4.0 -> +2.0 dB"},
+    {"addr": "0x1C2988", "old": "00000040", "new": "0000803f", "note": "Night EQ: main band 10 gain +2.0 -> +1.0 dB"},
+    {"addr": "0x1C29A8", "old": "00004040", "new": "0000c03f", "note": "Night EQ: main band 12 gain +3.0 -> +1.5 dB"},
+    {"addr": "0x1C29B8", "old": "00004040", "new": "0000c03f", "note": "Night EQ: main band 13 gain +3.0 -> +1.5 dB"},
+    {"addr": "0x18C63C", "old": "011100e3", "new": "301000e3", "note": "DSP: unused command 0xF now sets the EQ mode (movw r1,#0x30)"},
+    {"addr": "0xC9250", "old": "704700bf", "new": "1ef3d6be", "note": "Bluetooth + Volume + click handler (empty) now branches to the new code"},
+    {"addr": "0x3E8000",
+     "old": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "new": "10b584b00b4b1c780122544014401c700f226846027001940021029103914bf4a1fd002c14bf38203920e0f42ffa04b010bd00bfe1430b34",
+     "note": "New code in blank flash: toggle the preset, send DSP command 0xF, show the light pattern"}
+   ]
+  }
+ }
+}
